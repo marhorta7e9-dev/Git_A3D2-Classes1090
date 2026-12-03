@@ -1,0 +1,570 @@
+/* ==========================================================
+   ÍNDEX DE PRÀCTIQUES · style.css
+   Estil "quadern": tonalitats roses fluix, targetes com a fitxes
+   de paper amb cinta adhesiva, imatges amb forma orgànica i
+   llistes desplegables. Taronja suau només per destacar.
+   Tots els parells de text/fons compleixen un contrast mínim
+   de 4,5:1 (WCAG 2.2 AA).
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES (canvia aquí colors, espais i radis)
+   ---------------------------------------------------------- */
+:root {
+  /* Roses */
+  --rosa-50:   #fff7fa;   /* fons de la pàgina */
+  --rosa-100:  #ffeaf1;   /* fons suaus */
+  --rosa-200:  #ffd6e4;   /* capçalera i peu */
+  --rosa-300:  #f7b6cd;   /* vores i decoració */
+  --gerd:      #9d174d;   /* enllaços i èmfasi (contrast 7:1 sobre blanc) */
+  --gerd-hover:#7e1140;
+  --pruna:     #4a1233;   /* títols */
+
+  /* Taronja suau (per destacar) */
+  --taronja:       #f59a3d;   /* decoració */
+  --taronja-clar:  #ffe6cc;   /* fons de les etiquetes */
+  --taronja-fosc:  #7a3300;   /* text sobre taronja clar */
+
+  /* Neutres */
+  --blanc:     #ffffff;
+  --text:      #3b1a2e;
+  --text-suau: #6a4259;
+
+  /* Forma i ombres */
+  --radi:        24px;
+  --radi-petit:  12px;
+  --ombra:       0 2px 6px rgba(157, 23, 77, 0.08), 0 10px 28px rgba(157, 23, 77, 0.10);
+  --ombra-hover: 0 4px 10px rgba(157, 23, 77, 0.12), 0 18px 40px rgba(157, 23, 77, 0.18);
+
+  /* Espais */
+  --espai-gran: 2.25rem;
+
+  /* Tipografia: dues famílies clarament diferents (fonts del sistema).
+     Títols: serif amb caràcter de quadern; text: sans-serif neta. */
+  --font-titols: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-text:   system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ----------------------------------------------------------
+   2. BASE
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--rosa-50);
+  /* Puntets de quadern (decoratius i molt suaus) */
+  background-image: radial-gradient(var(--rosa-200) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--gerd);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--gerd-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Focus visible per a la navegació amb teclat (WCAG 2.4.7 / 2.4.11) */
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--pruna);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+/* Text només per a lectors de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enllaç "Salta al contingut": apareix només en rebre el focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--pruna);
+  color: var(--blanc);
+  font-weight: 700;
+  border-radius: var(--radi-petit);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--blanc);
+}
+
+
+/* ----------------------------------------------------------
+   3. CAPÇALERA
+   ---------------------------------------------------------- */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.5rem 4.5rem;
+  color: var(--pruna);
+  background: linear-gradient(135deg, var(--rosa-200) 0%, var(--rosa-100) 100%);
+  /* Fons corbat a la base, sense necessitat d'imatges */
+  border-radius: 0 0 50% 50% / 0 0 3rem 3rem;
+}
+
+/* Formes decoratives de fons */
+.site-header::before,
+.site-header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.site-header::before {            /* gran cercle rosa */
+  width: 22rem;
+  height: 22rem;
+  top: -9rem;
+  right: -5rem;
+  background: var(--rosa-300);
+  opacity: 0.55;
+}
+
+.site-header::after {             /* petit punt taronja */
+  width: 2.25rem;
+  height: 2.25rem;
+  bottom: 3.25rem;
+  right: 18%;
+  background: var(--taronja);
+}
+
+.site-header__inner {
+  position: relative;
+  z-index: 1;                     /* per damunt de les formes */
+}
+
+.site-header__title {
+  margin: 0;
+  font-family: var(--font-titols);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.site-header__subtitle {
+  margin: 0.75rem 0 0;
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-weight: 600;
+  color: var(--gerd);
+}
+
+/* Dades del curs: xapes amb Flexbox */
+.site-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.1rem;
+  background: var(--blanc);
+  border: 2px solid var(--rosa-300);
+  border-radius: 999px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.meta-item:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  border-color: var(--gerd);
+}
+
+.meta-item dt {
+  font-size: 0.85rem;
+  color: var(--text-suau);
+}
+
+.meta-item dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--pruna);
+}
+
+
+/* ----------------------------------------------------------
+   4. QUADRÍCULA DE TARGETES (CSS Grid)
+   Mòbil: 1 columna · Tauleta: 2 · Ordinador: 3
+   ---------------------------------------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espai-gran);
+  padding-block: 3.5rem 4rem;
+}
+
+
+/* ----------------------------------------------------------
+   5. TARGETA (fitxa de quadern amb cinta adhesiva)
+   ---------------------------------------------------------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 0;
+  background: var(--blanc);
+  border: 2px solid var(--rosa-300);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Lleugera inclinació alterna, com fitxes llançades damunt la taula */
+.card:nth-child(odd)  { transform: rotate(-0.6deg); }
+.card:nth-child(even) { transform: rotate(0.6deg); }
+
+/* En passar-hi per sobre o en navegar amb teclat, la fitxa s'endreça i s'aixeca */
+.card:hover,
+.card:focus-within {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--ombra-hover);
+  border-color: var(--gerd);
+}
+
+/* Cinta adhesiva decorativa */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.5rem;
+  margin-left: -3rem;
+  transform: rotate(-3deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(245, 154, 61, 0.55) 0 8px,
+    rgba(255, 230, 204, 0.75) 8px 16px
+  );
+  border-radius: 3px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Imatge amb forma orgànica + etiqueta enganxada a sobre */
+.card__media {
+  position: relative;
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--rosa-100);
+  border-radius: 38% 62% 45% 55% / 55% 40% 60% 45%;
+  transition: border-radius 0.5s ease;
+}
+
+.card:hover .card__image,
+.card:focus-within .card__image {
+  border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%;
+}
+
+/* Etiqueta RA / AEA: adhesiu taronja per destacar */
+.card__tag {
+  position: absolute;
+  left: 0.5rem;
+  bottom: -0.5rem;
+  margin: 0;
+  padding: 0.2rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--taronja-fosc);
+  background: var(--taronja-clar);
+  border: 2px solid var(--taronja);
+  border-radius: 999px;
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 6px rgba(122, 51, 0, 0.18);
+}
+
+.card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0.5rem 1rem;
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--font-titols);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--pruna);
+}
+
+.card__subtitle {
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 600;
+  color: var(--gerd);
+}
+
+.card__text {
+  margin: 0 0 1.25rem;
+  color: var(--text-suau);
+}
+
+
+/* ----------------------------------------------------------
+   5.1 LLISTA DESPLEGABLE DE PRÀCTIQUES (<details>, sense JS)
+   ---------------------------------------------------------- */
+.card__practices {
+  margin-top: auto;               /* empeny el desplegable cap avall */
+}
+
+.card__practices summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: var(--pruna);
+  background: var(--rosa-100);
+  border: 2px solid var(--rosa-300);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;               /* amaga el triangle per defecte */
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.card__practices summary::-webkit-details-marker {
+  display: none;
+}
+
+.card__practices summary:hover {
+  background: var(--rosa-200);
+  border-color: var(--gerd);
+}
+
+/* Fletxa dibuixada amb vores: gira en obrir-se */
+.card__practices summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: -0.2rem;
+  border-right: 3px solid var(--gerd);
+  border-bottom: 3px solid var(--gerd);
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.card__practices[open] summary {
+  background: var(--rosa-200);
+  border-color: var(--gerd);
+}
+
+.card__practices[open] summary::after {
+  margin-top: 0.2rem;
+  transform: rotate(-135deg);
+}
+
+/* Llista d'enllaços */
+.card__links {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card__links li + li {
+  margin-top: 0.25rem;
+}
+
+.card__links a {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.75rem 0.5rem 1.75rem;   /* àrea clicable ≥ 24 px (WCAG 2.5.8) */
+  font-weight: 500;
+  border-radius: var(--radi-petit);
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+/* Punt rosa a l'esquerra de cada enllaç */
+.card__links a::before {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--rosa-300);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.card__links a:hover {
+  background: var(--rosa-100);
+  padding-left: 2rem;
+}
+
+.card__links a:hover::before {
+  background: var(--taronja);
+  transform: scale(1.5);
+}
+
+
+/* ----------------------------------------------------------
+   5.2 PEU DE LA TARGETA: un enllaç a cada extrem
+   ---------------------------------------------------------- */
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem -1rem 0;
+  padding: 0.9rem 1.5rem;
+  font-weight: 600;
+  background: var(--rosa-100);
+  border-top: 2px dashed var(--rosa-300);   /* línia de tall de la fitxa */
+  border-radius: 0 0 calc(var(--radi) - 2px) calc(var(--radi) - 2px);
+}
+
+.card__footer a {
+  padding-block: 0.25rem;
+}
+
+
+/* ----------------------------------------------------------
+   6. PEU DE PÀGINA
+   ---------------------------------------------------------- */
+.site-footer {
+  padding-block: 2.5rem;
+  font-size: 0.975rem;
+  color: var(--pruna);
+  background: var(--rosa-200);
+  border-radius: 2rem 2rem 0 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  justify-content: space-between;
+}
+
+.site-footer__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  font-style: normal;           /* <address> ve en cursiva per defecte */
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  font-weight: 600;
+  color: var(--gerd);
+}
+
+.site-footer a:hover {
+  color: var(--pruna);
+}
+
+
+/* ----------------------------------------------------------
+   7. RESPONSIVE (media queries, mobile first)
+   ---------------------------------------------------------- */
+
+/* Tauleta: 2 targetes per fila */
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinador: 3 targetes per fila */
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   8. ACCESSIBILITAT: moviment reduït
+   Qui té activada aquesta opció al sistema no veurà animacions
+   ni desplaçaments; les targetes es mantenen quietes.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .meta-item:hover {
+    transform: none;
+  }
+
+  .card:nth-child(odd),
+  .card:nth-child(even) {
+    transform: none;
+  }
+}

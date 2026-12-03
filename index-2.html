@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Índex de pràctiques · 1090 – Realització de projectes multimèdia interactius</title>
+  <meta name="description" content="Índex dels treballs, exercicis i pràctiques del mòdul 1090 – Realització de projectes multimèdia interactius (ISE1), organitzats per blocs temàtics.">
+  <meta name="author" content="Mar Horta Campañá">
+  <link rel="stylesheet" href="style-2.css">
+</head>
+
+<body>
+
+  <!-- Enllaç per saltar directament al contingut (accessibilitat amb teclat) -->
+  <a class="skip-link" href="#contingut">Salta al contingut principal</a>
+
+  <!-- =====================================================
+       CAPÇALERA
+       ===================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <h1 class="site-header__title">Índex de pràctiques</h1>
+      <p class="site-header__subtitle">1090 – Realització de projectes multimèdia interactius</p>
+
+      <!-- Dades del curs i de l'autoria (cada dada és una "xapa") -->
+      <dl class="site-header__meta">
+        <div class="meta-item">
+          <dt>Curs</dt>
+          <dd>2A3D</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Centre</dt>
+          <dd>Institut Tecnològic de Barcelona</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Professor</dt>
+          <dd>Sergio Garrido</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Autora</dt>
+          <dd>Mar Horta Campañá</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       CONTINGUT PRINCIPAL
+       ===================================================== -->
+  <main id="contingut" class="container">
+
+    <h2 class="visually-hidden">Blocs temàtics</h2>
+
+    <!-- Quadrícula de targetes: 1 columna (mòbil), 2 (tauleta), 3 (ordinador) -->
+    <div class="cards">
+
+      <!-- =================================================
+           PLANTILLA DE TARGETA (BLOC TEMÀTIC)
+           Per afegir un bloc nou: copia des d'aquí fins al
+           tancament de </article> i enganxa-ho a sota de l'última
+           targeta. Després canvia l'id, la imatge, l'etiqueta, els
+           textos i els enllaços.
+           Important: l'id del títol (h3) i l'atribut aria-labelledby
+           de l'article han de coincidir i ser únics a la pàgina.
+           ================================================= -->
+      <article class="card" aria-labelledby="bloc-1-titol">
+
+        <!-- Imatge representativa del tema amb l'etiqueta RA / AEA a sobre.
+             Canvia src i escriu un text alternatiu que descrigui la imatge.
+             Si la imatge és purament decorativa, deixa alt="" -->
+        <div class="card__media">
+          <img class="card__image"
+               src="img/bloc-exemple.svg"
+               alt="Descripció de la imatge del bloc 1"
+               width="640" height="360"
+               loading="lazy">
+          <!-- Etiqueta del resultat d'aprenentatge (RA) o de l'AEA -->
+          <p class="card__tag">RA 1</p>
+        </div>
+
+        <div class="card__body">
+          <h3 class="card__title" id="bloc-1-titol">Títol del bloc temàtic 1</h3>
+          <p class="card__subtitle">Subtítol del bloc</p>
+
+          <p class="card__text">
+            Breu descripció del bloc: què es treballa, quines eines s'utilitzen
+            i quins objectius d'aprenentatge es persegueixen.
+          </p>
+
+          <!-- Llista desplegable d'enllaços (sense JavaScript: element <details>).
+               Cada pràctica és una carpeta independent del repositori,
+               enllaçada amb una ruta relativa (sense barra inicial).
+               Si vols que la llista surti oberta, afegeix l'atribut open:
+               <details class="card__practices" open> -->
+          <details class="card__practices">
+            <summary>Exercicis, exemples i pràctiques</summary>
+            <ul class="card__links">
+              <li><a href="bloc-1/exercici-1/">Exercici 1: títol de l'exercici</a></li>
+              <li><a href="bloc-1/exemple-1/">Exemple 1: títol de l'exemple</a></li>
+              <li><a href="bloc-1/practica-1/">Pràctica 1: títol de la pràctica</a></li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Peu de la targeta: un enllaç a cada extrem -->
+        <footer class="card__footer">
+          <a href="#">Apunts de classe</a>
+          <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI">Repositori GitHub</a>
+        </footer>
+      </article>
+      <!-- /FINAL DE LA PLANTILLA DE TARGETA -->
+
+
+      <!-- Bloc temàtic 2 -->
+      <article class="card" aria-labelledby="bloc-2-titol">
+        <div class="card__media">
+          <img class="card__image"
+               src="img/bloc-exemple.svg"
+               alt="Descripció de la imatge del bloc 2"
+               width="640" height="360"
+               loading="lazy">
+          <p class="card__tag">RA 2</p>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title" id="bloc-2-titol">Títol del bloc temàtic 2</h3>
+          <p class="card__subtitle">Subtítol del bloc</p>
+          <p class="card__text">
+            Breu descripció del bloc: què es treballa, quines eines s'utilitzen
+            i quins objectius d'aprenentatge es persegueixen.
+          </p>
+          <details class="card__practices">
+            <summary>Exercicis, exemples i pràctiques</summary>
+            <ul class="card__links">
+              <li><a href="bloc-2/exercici-1/">Exercici 1: títol de l'exercici</a></li>
+              <li><a href="bloc-2/practica-1/">Pràctica 1: títol de la pràctica</a></li>
+            </ul>
+          </details>
+        </div>
+        <footer class="card__footer">
+          <a href="#">Apunts de classe</a>
+          <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI">Repositori GitHub</a>
+        </footer>
+      </article>
+
+
+      <!-- Bloc temàtic 3 (exemple d'etiqueta AEA) -->
+      <article class="card" aria-labelledby="bloc-3-titol">
+        <div class="card__media">
+          <img class="card__image"
+               src="img/bloc-exemple.svg"
+               alt="Descripció de la imatge del bloc 3"
+               width="640" height="360"
+               loading="lazy">
+          <p class="card__tag">AEA 1</p>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title" id="bloc-3-titol">Títol del bloc temàtic 3</h3>
+          <p class="card__subtitle">Subtítol del bloc</p>
+          <p class="card__text">
+            Breu descripció del bloc: què es treballa, quines eines s'utilitzen
+            i quins objectius d'aprenentatge es persegueixen.
+          </p>
+          <details class="card__practices">
+            <summary>Exercicis, exemples i pràctiques</summary>
+            <ul class="card__links">
+              <li><a href="bloc-3/exercici-1/">Exercici 1: títol de l'exercici</a></li>
+              <li><a href="bloc-3/exemple-1/">Exemple 1: títol de l'exemple</a></li>
+            </ul>
+          </details>
+        </div>
+        <footer class="card__footer">
+          <a href="#">Apunts de classe</a>
+          <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI">Repositori GitHub</a>
+        </footer>
+      </article>
+
+      <!-- Afegeix aquí els nous blocs temàtics -->
+
+    </div><!-- /.cards -->
+  </main>
+
+  <!-- =====================================================
+       PEU DE PÀGINA
+       ===================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+
+      <address class="site-footer__block">
+        <strong>Mar Horta Campañá</strong>
+        <!-- Substitueix pel teu correu electrònic i el teu usuari de GitHub -->
+        <a href="mailto:mar.horta.7e9@itb.cat">mar.horta.7e9@itb.cat</a>
+        <a href="https://github.com/marhorta7e9-dev">Perfil de GitHub</a>
+      </address>
+
+      <div class="site-footer__block">
+        <p><strong>Curs acadèmic 2026-2027</strong></p>
+        <p>Institut Tecnològic de Barcelona</p>
+      </div>
+
+      <p class="site-footer__block">
+        <!-- Llicència Creative Commons -->
+        Aquesta obra està subjecta a la llicència
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" rel="license">CC BY-NC-SA 4.0</a>.
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
